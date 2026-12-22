@@ -4575,19 +4575,1182 @@ df.clean()
 
 Submit answers
 
-## **Next lesson: Module 4.6 – Advanced Pandas and Data Cleaning**
 
-We will cover:
 
-- Handling missing values
-- Removing duplicates
-- Changing data types
-- Filtering and sorting
-- Grouping and aggregation
-- Merging datasets
-- Practical retail sales data cleaning
 
-**Interview priority:** Pandas data cleaning is a useful skill to understand before moving into PySpark and Azure Databricks.
+# **Module 4.5 – Python File Handling, JSON and Pandas Introduction**
+
+This is one of the most important Python lessons for your Data Engineering interview.
+
+In real projects, data does not always come directly from Python. It comes from:
+
+- Excel files
+- CSV files
+- JSON files
+- APIs
+- Databases
+- Cloud storage such as Azure Data Lake
+
+Python helps us read this data, process it and prepare it for further use.
+
+Today's lesson has three parts:
+
+1. Python File Handling
+2. JSON
+3. Pandas Introduction
+
+## **Part 1: Python File Handling**
+
+### **1. What is File Handling?**
+
+File handling means using Python to read, create, update and save files.
+
+Imagine your retail company sends you a daily sales file:
+
+`daily_sales.csv`
+
+You want Python to read the file and calculate sales.
+
+Python provides functions to work with files.
+
+### **2. Opening a file**
+
+Python uses the `open()` function.
+
+```
+file = open("sales.txt", "r")
+```
+
+Understand the terms:
+
+| Term        | Meaning                          |
+| ----------- | -------------------------------- |
+| `open()`    | Opens a file                     |
+| `sales.txt` | File name                        |
+| `"r"`       | Read mode                        |
+| `file`      | Variable holding the opened file |
+
+### **3. File opening modes**
+
+| Mode | Meaning                                       |
+| ---- | --------------------------------------------- |
+| `r`  | Read existing file                            |
+| `w`  | Write; replaces existing content              |
+| `a`  | Append; adds content at the end               |
+| `x`  | Create a new file; fails if it already exists |
+
+Remember these four modes for interviews.
+
+### **4. Reading a file**
+
+```
+file = open("sales.txt", "r")data = file.read()print(data)file.close()
+```
+
+Output (example):
+
+```
+Hyderabad Sales: 50000
+Bangalore Sales: 70000
+Chennai Sales: 45000
+```
+
+Important methods:
+
+| Method        | Purpose                     |
+| ------------- | --------------------------- |
+| `read()`      | Reads the entire file       |
+| `readline()`  | Reads one line              |
+| `readlines()` | Reads all lines into a list |
+| `close()`     | Closes the file             |
+
+### **5. Writing to a file**
+
+```
+file = open("sales.txt", "w")file.write("Hyderabad Sales: 50000")file.close()
+```
+
+This creates the file if it does not exist, or replaces its existing content.
+
+### **6. Appending to a file**
+
+```
+file = open("sales.txt", "a")file.write("\nBangalore Sales: 70000")file.close()
+```
+
+It adds the new content without deleting the old content.
+
+### **7. Best practice – Using&#x20;**`with`
+
+In real projects, prefer using `with open()`.
+
+```
+with open("sales.txt", "r") as file:    data = file.read()    print(data)
+```
+
+Why?
+
+Python automatically closes the file when the `with` block finishes, even if an error occurs.
+
+**Interview answer:**
+
+"`with open()` is used to work with files safely. It automatically closes the file after processing, so we don't need to manually call close()."
+
+## **Part 2: JSON**
+
+Very important for APIs and Azure pipelines
+
+### **8. What is JSON?**
+
+JSON stands for **JavaScript Object Notation**.
+
+It is a common format for storing and exchanging data between applications.
+
+Imagine an application sends sales information to another application.
+
+It may send:
+
+```
+{
+    "store": "Hyderabad",
+    "sales": 50000,
+    "quantity": 100,
+    "category": "Jewellery"
+}
+```
+
+This is JSON data.
+
+### **9. Understanding JSON structure**
+
+| JSON element  | Meaning                 |
+| ------------- | ----------------------- |
+| `{}`          | Object                  |
+| `[]`          | Array                   |
+| `"store"`     | Key                     |
+| `"Hyderabad"` | String value            |
+| `50000`       | Number                  |
+| `:`           | Separates key and value |
+| `,`           | Separates items         |
+
+JSON supports:
+
+- Strings
+- Numbers
+- Booleans (`true`, `false`)
+- Null (`null`)
+- Objects
+- Arrays
+
+### **10. JSON and Python Dictionary**
+
+Look at these two examples.
+
+JSON:
+
+```
+{
+    "store": "Hyderabad",
+    "sales": 50000
+}
+```
+
+Python dictionary:
+
+```
+store = {    "store": "Hyderabad",    "sales": 50000}
+```
+
+They look similar, but they are not exactly the same.
+
+JSON is a text-based data format. A Python dictionary is a Python data structure.
+
+### **11. Python JSON Library**
+
+Python provides a built-in library called `json`.
+
+```
+import json
+```
+
+Two important methods:
+
+| Method         | Meaning                             |
+| -------------- | ----------------------------------- |
+| `json.loads()` | Converts JSON text into Python data |
+| `json.dumps()` | Converts Python data into JSON text |
+
+### **12. Convert JSON into Python Dictionary**
+
+This is called **deserialization**.
+
+```
+import jsonjson_data = '{"store": "Hyderabad", "sales": 50000}'data = json.loads(json_data)print(data)print(data["store"])print(data["sales"])
+```
+
+Output:
+
+```
+{'store': 'Hyderabad', 'sales': 50000}
+Hyderabad
+50000
+```
+
+What happened?
+
+1. We received JSON text.
+2. `json.loads()` converted it into a Python dictionary.
+3. We accessed its values using dictionary keys.
+
+### **13. Convert Python Dictionary into JSON**
+
+This is called **serialization**.
+
+```
+import jsondata = {    "store": "Hyderabad",    "sales": 50000}json_data = json.dumps(data)print(json_data)
+```
+
+Output:
+
+```
+{"store": "Hyderabad", "sales": 50000}
+```
+
+Remember:
+
+- Serialization = Python data to JSON.
+- Deserialization = JSON to Python data.
+
+### **14. Read a JSON file**
+
+Suppose you have a file named `sales.json`.
+
+```
+import jsonwith open("sales.json", "r") as file:    data = json.load(file)print(data)
+```
+
+Notice the difference:
+
+- `json.load()` reads JSON from a file.
+- `json.loads()` reads JSON from a string.
+
+### **15. JSON in Data Engineering**
+
+Imagine a retail application sends sales information through an API.
+
+**Example data flow**
+
+Retail application
+
+API sends JSON data
+
+Python reads JSON
+
+Convert into Python Dictionary / List
+
+Pandas or PySpark processes the data
+
+This is why JSON is an important concept for Azure Data Engineering.
+
+## **Part 3: Pandas Introduction**
+
+High interview importance
+
+### **16. What is Pandas?**
+
+**Pandas is a Python library used for data manipulation and analysis.**
+
+In simple English:
+
+Pandas helps us work with data arranged in rows and columns, similar to Excel.
+
+For example:
+
+| Store     | Sales | Quantity |
+| --------- | ----- | -------- |
+| Hyderabad | 50000 | 100      |
+| Bangalore | 70000 | 150      |
+| Chennai   | 45000 | 90       |
+
+You can read this data, filter it, calculate totals and clean it using Pandas.
+
+### **17. Importing Pandas**
+
+```
+import pandas as pd
+```
+
+Understand:
+
+- `import` = Bring a library into your program.
+- `pandas` = Library name.
+- `as pd` = Short name used to access it.
+
+### **18. What is a DataFrame?**
+
+A **DataFrame** is a two-dimensional table containing rows and columns.
+
+Think of it like an Excel worksheet.
+
+Example:
+
+```
+import pandas as pddata = {    "Store": ["Hyderabad", "Bangalore", "Chennai"],    "Sales": [50000, 70000, 45000],    "Quantity": [100, 150, 90]}df = pd.DataFrame(data)print(df)
+```
+
+Output:
+
+```
+        Store  Sales  Quantity
+0   Hyderabad  50000       100
+1   Bangalore  70000       150
+2     Chennai  45000        90
+```
+
+Here:
+
+- `df` = DataFrame variable.
+- `pd.DataFrame()` = Creates a DataFrame.
+- `0, 1, 2` = Row index numbers.
+
+### **19. What is a Series?**
+
+A **Series** is a one-dimensional collection of data.
+
+In simple terms:
+
+- DataFrame = Full table.
+- Series = One column from a table.
+
+Example:
+
+```
+print(df["Sales"])
+```
+
+Output:
+
+```
+0    50000
+1    70000
+2    45000
+```
+
+### **20. Reading CSV files using Pandas**
+
+CSV stands for **Comma-Separated Values**.
+
+It stores tabular data in a text file.
+
+Example:
+
+```
+import pandas as pddf = pd.read_csv("sales.csv")print(df)
+```
+
+This reads the CSV file and creates a DataFrame.
+
+### **21. Important Pandas commands**
+
+Learn these commands carefully.
+
+| Command                | Purpose                                         |
+| ---------------------- | ----------------------------------------------- |
+| `pd.read_csv()`        | Read CSV file                                   |
+| `pd.read_excel()`      | Read Excel file                                 |
+| `pd.read_json()`       | Read JSON file                                  |
+| `df.head()`            | Display first 5 rows by default                 |
+| `df.tail()`            | Display last 5 rows by default                  |
+| `df.info()`            | Show column types and missing-value information |
+| `df.describe()`        | Show statistical summary of numeric columns     |
+| `df.shape`             | Show number of rows and columns                 |
+| `df.columns`           | Show column names                               |
+| `df.isnull().sum()`    | Count missing values in each column             |
+| `df.drop_duplicates()` | Remove duplicate rows                           |
+
+### **22. Practical Pandas Example**
+
+Let's say your company has the following sales data.
+
+```
+import pandas as pddata = {    "Store": ["Hyderabad", "Bangalore", "Chennai"],    "Sales": [50000, 70000, 45000],    "Quantity": [100, 150, 90]}df = pd.DataFrame(data)print(df.head())
+```
+
+**A. Find total sales**
+
+```
+print(df["Sales"].sum())
+```
+
+Output:
+
+```
+165000
+```
+
+**B. Find average sales**
+
+```
+print(df["Sales"].mean())
+```
+
+Output:
+
+```
+55000.0
+```
+
+**C. Filter stores with sales above ₹50,000**
+
+```
+result = df[df["Sales"] > 50000]print(result)
+```
+
+Output:
+
+```
+       Store  Sales  Quantity
+1  Bangalore  70000       150
+```
+
+**D. Add a new column**
+
+```
+df["ASP"] = df["Sales"] / df["Quantity"]print(df)
+```
+
+Output:
+
+```
+        Store  Sales  Quantity         ASP
+0   Hyderabad  50000       100  500.000000
+1   Bangalore  70000       150  466.666667
+2     Chennai  45000        90  500.000000
+```
+
+**E. Remove duplicate rows**
+
+```
+df = df.drop_duplicates()
+```
+
+This removes identical duplicate rows.
+
+## **23. Pandas vs PySpark**
+
+This question is important because your CV mentions both.
+
+| Pandas                                                           | PySpark                                         |
+| ---------------------------------------------------------------- | ----------------------------------------------- |
+| Python data analysis library                                     | Python API for Apache Spark                     |
+| Usually processes data on one machine                            | Can process data across multiple machines       |
+| Suitable for small and medium datasets that fit available memory | Suitable for large-scale distributed processing |
+| Easy to learn                                                    | More concepts to learn                          |
+| Uses DataFrame                                                   | Also uses DataFrame                             |
+
+**Ready-to-speak interview answer:**
+
+"Pandas is mainly used for data manipulation and analysis on a single machine. PySpark is used for distributed data processing, where large datasets can be processed across multiple computers."
+
+## **24. Important interview vocabulary**
+
+| Term              | Simple meaning                          |
+| ----------------- | --------------------------------------- |
+| File handling     | Reading and writing files               |
+| CSV               | Text file containing tabular data       |
+| JSON              | Format used to exchange structured data |
+| Serialization     | Converting Python data into JSON        |
+| Deserialization   | Converting JSON into Python data        |
+| DataFrame         | Table with rows and columns             |
+| Series            | One-dimensional data, often a column    |
+| Data cleaning     | Correcting or removing bad data         |
+| Missing values    | Values that are absent                  |
+| Duplicate         | Repeated record                         |
+| API               | A way for applications to communicate   |
+| Data manipulation | Changing, filtering or organising data  |
+
+## **25. Ready-to-speak interview questions**
+
+**Q1. What is Pandas?**
+
+"Pandas is a Python library used for data manipulation and analysis. It helps us read, clean, filter and transform data."
+
+**Q2. What is a DataFrame?**
+
+"A DataFrame is a two-dimensional data structure containing rows and columns, similar to an Excel table."
+
+**Q3. What is a Series?**
+
+"A Series is a one-dimensional data structure in Pandas. It generally represents a single column."
+
+**Q4. What is JSON?**
+
+"JSON stands for JavaScript Object Notation. It is a lightweight data format commonly used to exchange information between applications and APIs."
+
+**Q5. What is the difference between load and loads in JSON?**
+
+"`json.load()` reads JSON data from a file, whereas `json.loads()` reads JSON data from a string."
+
+**Q6. How do you remove duplicates in Pandas?**
+
+"We can use the `drop_duplicates()` method to remove duplicate rows from a DataFrame."
+
+**Q7. How do you identify missing values?**
+
+"We can use `isnull()` to identify missing values and `isnull().sum()` to count missing values in each column."
+
+## **26. Your Module 4.5 practice test**
+
+**Module 4.5 Quiz**
+
+5/5 answered
+
+**1. Which Python function is used to open a file?**
+
+read()
+
+open()
+
+file()
+
+load()
+
+**Correct**
+
+open() opens a file in the requested mode.
+
+**2. What is the difference between json.load() and json.loads()?**
+
+No difference
+
+load reads a file; loads reads a string
+
+loads reads a file; load reads a string
+
+Both write JSON
+
+**Correct**
+
+load() accepts a file object; loads() accepts a JSON string.
+
+**3. What is a DataFrame in Pandas?**
+
+A database server
+
+A two-dimensional table
+
+A Python loop
+
+A file format
+
+**Correct**
+
+A DataFrame contains rows and columns.
+
+**4. Which command displays the first five rows by default?**
+
+df.tail()
+
+df.info()
+
+df.head()
+
+df.shape
+
+**Correct**
+
+head() displays the first five rows by default.
+
+**5. Which command removes duplicate rows?**
+
+df.remove()
+
+df.drop_duplicates()
+
+df.delete()
+
+df.clean()
+
+**Correct**
+
+drop_duplicates() removes duplicate rows.
+
+# **5/5 correct**
+
+Try again
+
+
+#################################################
+
+
+# **Module 4.6 – Advanced Pandas and Data Cleaning**
+
+This is a very important lesson for your Data Engineering interview.
+
+In real projects, data is rarely perfect. It may contain:
+
+- Missing values
+- Duplicate records
+- Incorrect data types
+- Wrong values
+- Extra spaces
+- Inconsistent names
+
+A Data Engineer must know how to identify and clean these problems before processing the data.
+
+We will use retail sales examples throughout this lesson.
+
+## **1. What is Data Cleaning?**
+
+**Data cleaning** means identifying and correcting problems in a dataset.
+
+Imagine you receive this sales data:
+
+| Store     | Sales | Quantity |
+| --------- | ----- | -------- |
+| Hyderabad | 50000 | 100      |
+| Bangalore | 70000 | 150      |
+| Chennai   | NULL  | 90       |
+| Hyderabad | 50000 | 100      |
+| Mumbai    | 60000 | NULL     |
+
+What problems can you see?
+
+1. Chennai sales value is missing.
+2. Hyderabad appears twice.
+3. Mumbai quantity is missing.
+
+These problems need to be checked and handled.
+
+## **2. Create a Sample Dataset**
+
+First, understand the following code.
+
+```
+import pandas as pddata = {    "Store": ["Hyderabad", "Bangalore", "Chennai",              "Hyderabad", "Mumbai"],    "Sales": [50000, 70000, None, 50000, 60000],    "Quantity": [100, 150, 90, 100, None]}df = pd.DataFrame(data)print(df)
+```
+
+Output:
+
+|   | Store     | Sales | Quantity |
+| - | --------- | ----- | -------- |
+| 0 | Hyderabad | 50000 | 100      |
+| 1 | Bangalore | 70000 | 150      |
+| 2 | Chennai   | NaN   | 90       |
+| 3 | Hyderabad | 50000 | 100      |
+| 4 | Mumbai    | 60000 | NaN      |
+
+**What is NaN?**
+
+NaN means Not a Number. In Pandas, it commonly represents a missing numeric value.
+
+`None` in the original Python data is converted to a missing value.
+
+## **3. Identifying Missing Values**
+
+Before cleaning data, we need to find missing values.
+
+### **A. Check missing values**
+
+```
+print(df.isnull())
+```
+
+This displays True or False for each cell.
+
+- True = Missing value.
+- False = Value is available.
+
+### **B. Count missing values**
+
+```
+print(df.isnull().sum())
+```
+
+Example output:
+
+```
+Store       0
+Sales       1
+Quantity    1
+```
+
+Meaning:
+
+- Store has zero missing values.
+- Sales has one missing value.
+- Quantity has one missing value.
+
+### **C. Check total missing values**
+
+```
+print(df.isnull().sum().sum())
+```
+
+Output:
+
+```
+2
+```
+
+**Interview answer:**
+
+"We can use `isnull()` to identify missing values and `isnull().sum()` to count missing values in each column."
+
+## **4. Handling Missing Values – fillna()**
+
+Sometimes we want to replace missing values instead of deleting the records.
+
+The Pandas method is `fillna()`.
+
+### **Example: Replace missing sales with zero**
+
+```
+df["Sales"] = df["Sales"].fillna(0)print(df)
+```
+
+Now Chennai sales becomes zero.
+
+### **Replace missing sales with average sales**
+
+```
+df["Sales"] = df["Sales"].fillna(    df["Sales"].mean())
+```
+
+The average is calculated using available sales values.
+
+**Important:** Choosing zero or the average is a business decision. Zero does not always mean the actual sales were zero. In production, you should understand why data is missing before replacing it.
+
+### **Interview question: What is fillna()?**
+
+"fillna() is a Pandas method used to replace missing or null values with a specified value, such as zero, an average or another suitable value."
+
+## **5. Removing Missing Values – dropna()**
+
+Sometimes a record is not useful if an important field is missing.
+
+We can use `dropna()`.
+
+```
+clean_df = df.dropna()print(clean_df)
+```
+
+This removes rows containing missing values.
+
+### **Difference between fillna() and dropna()**
+
+| fillna()                             | dropna()                                    |
+| ------------------------------------ | ------------------------------------------- |
+| Replaces missing values              | Removes missing rows or columns             |
+| Keeps records                        | Can reduce records                          |
+| Useful when replacement is justified | Useful when records cannot be reliably used |
+
+**Interview answer:**
+
+"`fillna()` replaces missing values, whereas `dropna()` removes rows or columns containing missing values."
+
+## **6. Removing Duplicate Records**
+
+Duplicate means the same record appears more than once.
+
+Our dataset has Hyderabad twice.
+
+### **Check duplicate records**
+
+```
+print(df.duplicated())
+```
+
+Output:
+
+```
+0    False
+1    False
+2    False
+3     True
+4    False
+```
+
+Here, row number 3 is a duplicate of row number 0.
+
+### **Remove duplicate records**
+
+```
+df = df.drop_duplicates()print(df)
+```
+
+Now the duplicate Hyderabad record is removed.
+
+### **Remove duplicates based on one column**
+
+```
+df = df.drop_duplicates(    subset=["Store"])
+```
+
+This keeps only one record per store.
+
+**Important:** In real sales data, a store may have many valid transactions. Never remove records just because the store name is repeated. Identify duplicates using the correct transaction ID or business key.
+
+## **7. Changing Data Types – astype()**
+
+Data type means the kind of information stored in a column.
+
+Examples:
+
+| Data type | Meaning        | Example    |
+| --------- | -------------- | ---------- |
+| int       | Integer number | 100        |
+| float     | Decimal number | 99.50      |
+| str       | Text           | Hyderabad  |
+| bool      | True or False  | True       |
+| datetime  | Date and time  | 2026-12-22 |
+
+Suppose sales values are stored as text:
+
+```
+df["Sales"] = df["Sales"].astype(float)
+```
+
+This converts the column to decimal numbers.
+
+### **Check data types**
+
+```
+print(df.dtypes)
+```
+
+### **Convert a column to integer**
+
+```
+df["Quantity"] = df["Quantity"].astype(int)
+```
+
+This works only if the values can be converted and there are no missing values or invalid values preventing conversion.
+
+**Interview answer:**
+
+"`astype()` is used to convert a Pandas column from one data type to another."
+
+## **8. Removing Extra Spaces – strip()**
+
+Imagine your dataset contains:
+
+```
+Hyderabad
+Bangalore
+ Chennai
+Mumbai
+```
+
+Chennai has an extra space at the beginning.
+
+This can create problems during filtering and joining.
+
+Use:
+
+```
+df["Store"] = df["Store"].str.strip()
+```
+
+`strip()` removes spaces at the beginning and end of text.
+
+Related methods:
+
+| Method     | Purpose                        |
+| ---------- | ------------------------------ |
+| `strip()`  | Removes spaces from both sides |
+| `lstrip()` | Removes spaces from the left   |
+| `rstrip()` | Removes spaces from the right  |
+| `lower()`  | Converts text to lowercase     |
+| `upper()`  | Converts text to uppercase     |
+
+Example:
+
+```
+df["Store"] = df["Store"].str.upper()
+```
+
+## **9. Filtering Data**
+
+Filtering means selecting only records that satisfy a condition.
+
+Example: Find stores with sales greater than ₹50,000.
+
+```
+result = df[df["Sales"] > 50000]print(result)
+```
+
+Find stores with sales equal to ₹50,000:
+
+```
+result = df[df["Sales"] == 50000]
+```
+
+Find stores with sales greater than ₹50,000 and quantity greater than 100:
+
+```
+result = df[    (df["Sales"] > 50000) &    (df["Quantity"] > 100)]
+```
+
+Important operators:
+
+| Operator | Meaning      |
+| -------- | ------------ |
+| `>`      | Greater than |
+| `<`      | Less than    |
+| `==`     | Equal to     |
+| `!=`     | Not equal to |
+| `&`      | AND          |
+| `\\|`    | OR           |
+| `~`      | NOT          |
+
+Notice that Pandas uses `&` and `|` for combining conditions. Put each condition inside parentheses.
+
+## **10. Sorting Data – sort_values()**
+
+Sorting means arranging data in ascending or descending order.
+
+### **Sort sales from lowest to highest**
+
+```
+df.sort_values(    by="Sales",    ascending=True)
+```
+
+### **Sort sales from highest to lowest**
+
+```
+df.sort_values(    by="Sales",    ascending=False)
+```
+
+| Setting           | Meaning           |
+| ----------------- | ----------------- |
+| `ascending=True`  | Lowest to highest |
+| `ascending=False` | Highest to lowest |
+
+Example business use: Identify your highest-selling stores.
+
+## **11. Grouping and Aggregation – groupby()**
+
+Very important interview topic
+
+Suppose you have sales transactions:
+
+| Store     | Sales |
+| --------- | ----- |
+| Hyderabad | 10000 |
+| Hyderabad | 15000 |
+| Bangalore | 20000 |
+| Bangalore | 25000 |
+| Chennai   | 12000 |
+
+You want total sales for each store.
+
+Use `groupby()`.
+
+```
+import pandas as pddata = {    "Store": [        "Hyderabad", "Hyderabad",        "Bangalore", "Bangalore", "Chennai"    ],    "Sales": [10000, 15000, 20000, 25000, 12000]}df = pd.DataFrame(data)result = df.groupby("Store")["Sales"].sum()print(result)
+```
+
+Output:
+
+```
+Store
+Bangalore    45000
+Chennai      12000
+Hyderabad    25000
+```
+
+### **Other aggregation functions**
+
+| Function  | Meaning                     |
+| --------- | --------------------------- |
+| `sum()`   | Total                       |
+| `mean()`  | Average                     |
+| `count()` | Count of non-missing values |
+| `min()`   | Minimum                     |
+| `max()`   | Maximum                     |
+
+Example:
+
+```
+df.groupby("Store")["Sales"].mean()
+```
+
+This calculates average sales for each store.
+
+**Interview answer:**
+
+"`groupby()` is used to group records based on one or more columns and perform calculations such as sum, average, count, minimum and maximum."
+
+## **12. Merging Two DataFrames**
+
+Important for data integration
+
+Imagine you have two datasets.
+
+**Dataset 1 – Store information**
+
+| Store_ID | Store     |
+| -------- | --------- |
+| 101      | Hyderabad |
+| 102      | Bangalore |
+| 103      | Chennai   |
+
+**Dataset 2 – Sales information**
+
+| Store_ID | Sales |
+| -------- | ----- |
+| 101      | 50000 |
+| 102      | 70000 |
+| 103      | 45000 |
+
+You want to combine these datasets.
+
+This is called **merging**.
+
+```
+import pandas as pdstores = pd.DataFrame({    "Store_ID": [101, 102, 103],    "Store": ["Hyderabad", "Bangalore", "Chennai"]})sales = pd.DataFrame({    "Store_ID": [101, 102, 103],    "Sales": [50000, 70000, 45000]})result = pd.merge(    stores,    sales,    on="Store_ID",    how="inner")print(result)
+```
+
+Output:
+
+| Store_ID | Store     | Sales |
+| -------- | --------- | ----- |
+| 101      | Hyderabad | 50000 |
+| 102      | Bangalore | 70000 |
+| 103      | Chennai   | 45000 |
+
+### **Important merge types**
+
+| Type  | Meaning                                                     |
+| ----- | ----------------------------------------------------------- |
+| Inner | Only matching records                                       |
+| Left  | All records from left table and matching records from right |
+| Right | All records from right table and matching records from left |
+| Outer | All records from both tables                                |
+
+These are similar to SQL JOINs.
+
+**Interview answer:**
+
+"`pd.merge()` combines two DataFrames based on a common column, similar to SQL JOIN."
+
+## **13. Complete Practical Example – Retail Data Cleaning**
+
+Let's combine the concepts.
+
+```
+import pandas as pddata = {    "Store": [        " Hyderabad ",        "Bangalore",        "Chennai",        "Hyderabad",        "Mumbai"    ],    "Sales": [50000, 70000, None, 50000, 60000],    "Quantity": [100, 150, 90, 100, None]}df = pd.DataFrame(data)# Step 1: Remove extra spacesdf["Store"] = df["Store"].str.strip()# Step 2: Check missing valuesprint(df.isnull().sum())# Step 3: Replace missing sales with zerodf["Sales"] = df["Sales"].fillna(0)# Step 4: Remove exact duplicate recordsdf = df.drop_duplicates()# Step 5: Sort sales from highest to lowestdf = df.sort_values(    by="Sales",    ascending=False)# Step 6: Calculate total salesprint("Total Sales:", df["Sales"].sum())
+```
+
+This is a basic example of a data-cleaning process.
+
+In a real project, we would also validate the business rules, check the source data and document any records that were changed or rejected.
+
+## **14. Important Interview Questions**
+
+**Q1. What is data cleaning?**
+
+"Data cleaning is the process of identifying and correcting missing, duplicate, incorrect or inconsistent data before further processing."
+
+**Q2. How do you handle missing values in Pandas?**
+
+"We can use `isnull()` to identify missing values, `fillna()` to replace them and `dropna()` to remove records containing missing values."
+
+**Q3. What is groupby()?**
+
+"`groupby()` groups data based on a column and allows us to perform aggregation operations such as sum, average and count."
+
+**Q4. What is the difference between merge and concat?**
+
+"`merge()` combines DataFrames based on common columns or keys. `concat()` joins DataFrames along rows or columns."
+
+**Q5. What is the purpose of astype()?**
+
+"`astype()` converts a column into another data type, such as string to integer or integer to float, when the values allow conversion."
+
+**Q6. What is the difference between SQL JOIN and Pandas merge?**
+
+"Both combine datasets using common columns. SQL JOIN works with database tables, while Pandas merge works with DataFrames in Python."
+
+## **15. Your Module 4.6 Practice Test**
+
+**Module 4.6 Quiz**
+
+0/5 answered
+
+**1. Which Pandas method replaces missing values?**
+
+dropna()
+
+fillna()
+
+drop_duplicates()
+
+sort_values()
+
+**2. Which method removes duplicate rows?**
+
+remove()
+
+unique()
+
+drop_duplicates()
+
+delete()
+
+**3. Which method groups data by store and calculates total sales?**
+
+sort_values()
+
+groupby().sum()
+
+dropna()
+
+astype()
+
+**4. What does ascending=False mean?**
+
+Lowest to highest
+
+Highest to lowest
+
+Remove missing values
+
+Sort alphabetically only
+
+**5. Which Pandas method combines two DataFrames using a common key?**
+
+pd.merge()
+
+pd.clean()
+
+pd.filter()
+
+pd.remove()
+
+Submit answers
+
+## **16. What we have completed in Python**
+
+| Module | Topic                                  | Status    |
+| ------ | -------------------------------------- | --------- |
+| 4.1    | Python basics and variables            | Completed |
+| 4.2    | Conditions and loops                   | Taught    |
+| 4.3    | Lists, Tuples, Sets, Dictionaries      | Taught    |
+| 4.4    | Functions, Modules, Exception Handling | Taught    |
+| 4.5    | File Handling, JSON, Pandas basics     | Taught    |
+| 4.6    | Advanced Pandas and Data Cleaning      | Current   |
+
+**Next: Module 5 – Cloud Computing and Microsoft Azure Fundamentals.**
+
+We will start Azure from zero: cloud computing, cloud services, Azure, regions, subscriptions, resource groups, virtual machines, storage accounts and Azure Data Lake.
+
+These are the foundations you need before learning Azure Data Factory and Databricks.
+
+
+
+#################################################################################
 
 
 
