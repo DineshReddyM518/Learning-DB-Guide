@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Data engineering projects 0 to 10</title>
+<meta name="claude:search" content="Eleven graded data engineering projects for Databricks Free Edition, from easy to difficult. Each has practice data code, tasks, a hidden solution and a result check that unlocks the next project.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef3f4;--card:#fff;--ink:#132a33;--mut:#546b73;--line:#c9d8dc;--acc:#0b6e85;--gold:#a87400;--code:#e4edef;--bad:#b0362b;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1d23;--card:#172a32;--ink:#e6f0f2;--mut:#9db5bc;--line:#2e4650;--acc:#53c2da;--gold:#e5b344;--code:#0f2027;--bad:#ff8d80;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1d23;--card:#172a32;--ink:#e6f0f2;--mut:#9db5bc;--line:#2e4650;--acc:#53c2da;--gold:#e5b344;--code:#0f2027;--bad:#ff8d80;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:780px;margin:auto;padding:24px 16px 48px}h1{margin:0;font-size:1.7rem}h2{margin:0;font-size:1.3rem}h3{font-size:1rem;margin:18px 0 6px}
+nav{display:flex;align-items:flex-end;gap:4px;margin:20px 0 6px}
+nav button{flex:1;min-width:0;border:0;border-radius:4px 4px 0 0;background:var(--line);color:var(--ink);font:inherit;font-size:.85rem;padding:0 0 4px;cursor:pointer}
+nav button.done{background:var(--gold);color:var(--card)}nav button.cur{background:var(--acc);color:var(--card);font-weight:700}nav button:disabled{opacity:.45;cursor:not-allowed}
+.mut{color:var(--mut)}section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px;margin-top:12px}
+pre{background:var(--code);padding:12px;border-radius:6px;overflow-x:auto;font-size:.82rem;margin:4px 0}
+button.b{font:inherit;background:var(--acc);color:var(--card);border:0;border-radius:6px;padding:7px 14px;cursor:pointer}button.b:disabled{opacity:.45}
+input{font:inherit;padding:7px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:150px;margin-right:8px}
+summary{cursor:pointer;color:var(--acc);margin:12px 0}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold)}
+</style></head><body><main>
+<h1>Data engineering projects, 0 to 10</h1>
+<p class="mut">Easy to difficult, in Databricks Free Edition. Run the data cell, try the task yourself, then open the solution only if stuck. A correct result unlocks the next project. Use one new notebook per project.</p>
+<nav id="nav" aria-label="Projects"></nav><div id="prog" class="mut"></div><section id="box"></section>
+</main><script>
+const mk=(t,cols,rows)=>`spark.createDataFrame(${rows}, "${cols}") \\\n  .write.mode("overwrite").saveAsTable("${t}")`;
+/* name, level, goal, data cell, tasks, solution, question, answer, interview line */
+const P=[
+['Sales pipeline','Done','Raw files to Bronze, Silver, Gold, job, check, CI and chart. You built this.','',['Explain the whole flow aloud in 2 minutes.'],'','What is the total sales in Gold?','1950','I built a pipeline from raw files to a dashboard.'],
+['Sales by category','Easy','Total and filter a table.',mk('p1_sales','category string, amount int','[("Jewellery",500),("Apparel",300),("Jewellery",200),("Beauty",400)]'),['Show total sales for each category.'],'%sql\nSELECT category, SUM(amount) total\nFROM p1_sales GROUP BY category;','Total sales for Jewellery?','700','GROUP BY summarises rows by category.'],
+['Clean messy data','Easy','Fix duplicates, blanks and text.',mk('p2_raw','id int, code string, amount int','[(1,"A",100),(1,"A",100),(2,"B",None),(3,"C",300),(4," c ",50)]'),['Remove duplicate rows and blank amounts.','Trim and uppercase code, then total by code.'],'%sql\nSELECT UPPER(TRIM(code)) code, SUM(amount) total\nFROM (SELECT DISTINCT * FROM p2_raw WHERE amount IS NOT NULL)\nGROUP BY UPPER(TRIM(code));','Total for code C?','350','I standardise text before grouping.'],
+['Join sales to stores','Easy','Find sales with no store record.',mk('p3_sales','store_id int, amount int','[(1,100),(2,200),(1,300),(9,50)]')+'\n'+mk('p3_stores','store_id int, city string','[(1,"Hyderabad"),(2,"Pune")]'),['Join sales to stores keeping every sale.','Find the amount with no matching store.'],'%sql\nSELECT s.* FROM p3_sales s\nLEFT JOIN p3_stores t ON s.store_id = t.store_id\nWHERE t.store_id IS NULL;','Unmatched sales amount?','50','A left join exposes missing master data.'],
+['Best day per store','Medium','Rank rows with a window function.',mk('p4_sales','store string, day int, amount int','[("S1",1,100),("S1",2,300),("S1",3,200),("S2",1,500),("S2",2,100)]'),['Keep the highest-selling day of each store.','Add those two amounts.'],'%sql\nSELECT SUM(amount) FROM (\n  SELECT *, ROW_NUMBER() OVER (PARTITION BY store ORDER BY amount DESC) rn\n  FROM p4_sales) WHERE rn = 1;','Sum of the best days?','800','PARTITION BY restarts ranking for each store.'],
+['Incremental load','Medium','Copy only new rows using a watermark.',mk('p5_source','id int, amount int, version int','[(1,10,1),(2,20,2),(3,30,3),(4,40,4)]'),['Rows up to version 2 are already loaded.','Create p5_target with only the newer rows and count them.'],'%sql\nCREATE OR REPLACE TABLE p5_target AS\nSELECT * FROM p5_source WHERE version > 2;\nSELECT COUNT(*) FROM p5_target;','How many rows were copied?','2','The watermark marks where the last load ended.'],
+['Upsert with MERGE','Medium','Update and insert without duplicates.',mk('p6_target','id int, amount int','[(1,100),(2,200)]')+'\n'+mk('p6_updates','id int, amount int','[(2,250),(3,300)]'),['Merge updates into target.','Run the merge twice, then total the amount.'],'%sql\nMERGE INTO p6_target t USING p6_updates s ON t.id = s.id\nWHEN MATCHED THEN UPDATE SET *\nWHEN NOT MATCHED THEN INSERT *;\nSELECT SUM(amount) FROM p6_target;','Total amount after two runs?','650','MERGE makes a rerun safe.'],
+['Quality gate','Harder','Separate bad records and keep good ones.',mk('p7_orders','id int, amount int','[(1,100),(2,-5),(3,None),(4,40),(5,60)]'),['Good rows have an amount above 0.','Write p7_good and p7_bad, and count the bad rows.'],'%sql\nCREATE OR REPLACE TABLE p7_good AS SELECT * FROM p7_orders WHERE amount > 0;\nCREATE OR REPLACE TABLE p7_bad AS\nSELECT * FROM p7_orders WHERE amount IS NULL OR amount <= 0;\nSELECT COUNT(*) FROM p7_bad;','How many bad rows?','2','Bad records are kept for review, not lost.'],
+['Keep history (SCD 2)','Harder','Keep the old city when a customer moves.',mk('p8_dim','id int, city string, is_current boolean','[(1,"Hyderabad",True),(2,"Pune",True)]')+'\n'+mk('p8_upd','id int, city string','[(1,"Chennai")]'),['Close the old row for customer 1.','Insert the new current row, then count all rows.'],'%sql\nUPDATE p8_dim SET is_current = false\nWHERE is_current AND EXISTS (SELECT 1 FROM p8_upd u\n  WHERE u.id = p8_dim.id AND u.city <> p8_dim.city);\nINSERT INTO p8_dim\nSELECT u.id, u.city, true FROM p8_upd u\nLEFT ANTI JOIN p8_dim d ON u.id = d.id AND d.is_current;\nSELECT COUNT(*) FROM p8_dim;','Rows in the dimension?','3','Type 2 adds a row so history stays.'],
+['Auto Loader and job','Difficult','Load arriving files and schedule it.','spark.sql("CREATE VOLUME IF NOT EXISTS workspace.default.p9")\nb = "/Volumes/workspace/default/p9/landing/"\ndbutils.fs.put(b+"a.csv", "id,amount\\n1,10\\n2,20\\n3,30\\n", True)\ndbutils.fs.put(b+"b.csv", "id,amount\\n4,40\\n5,50\\n", True)',['Load both files into p9_bronze with Auto Loader.','Put the loader in a scheduled job and run it twice.'],'base = "/Volumes/workspace/default/p9"\n(spark.readStream.format("cloudFiles")\n .option("cloudFiles.format", "json")\n .option("cloudFiles.schemaLocation", base+"/schema")\n .load(base+"/landing")\n .writeStream.option("checkpointLocation", base+"/checkpoint")\n .trigger(availableNow=True)\n .toTable("p9_bronze").awaitTermination())','Rows in p9_bronze after two runs?','5','The checkpoint stops files loading twice.'],
+['Retail capstone','Most difficult','Sell-through from raw data to a tested dashboard.',mk('p10_raw','category string, received int, sold int','[("Jewellery",60,45),("Jewellery",40,26),("Apparel",200,108),("Apparel",200,108)]'),['The repeated Apparel row is a duplicate. Remove it in Silver.','Build Gold: sold ÷ received × 100 per category.','Add a SQL quality check, a 3-task job and a bar chart.'],'%sql\nCREATE OR REPLACE TABLE p10_silver AS SELECT DISTINCT * FROM p10_raw;\nCREATE OR REPLACE TABLE p10_gold AS\nSELECT category, ROUND(SUM(sold)*100/SUM(received), 2) sell_through\nFROM p10_silver GROUP BY category;\nSELECT * FROM p10_gold;','Best category sell-through %?','71','I took retail data from raw to a tested report.']];
+const V='/Volumes/workspace/default/files';
+const hdr=`from pyspark.sql import functions as F\nspark.sql("CREATE VOLUME IF NOT EXISTS workspace.default.files")\nv = "${V}"\ndef save(df, name):\n    df.write.mode("overwrite").option("overwriteSchema", "true").saveAsTable(name)\n`;
+const put=()=>'';
+const csv=f=>`spark.read.csv(v+"/${f}", header=True, inferSchema=True)`;
+const js=f=>`spark.read.json(v+"/${f}")`;
+const X=[['CSV'],
+['CSV',put('p1/sales.csv','category,amount\nJewellery,500\nApparel,300\nJewellery,200\nBeauty,400')+`save(${csv('p1/sales.csv')}, "p1_sales")`],
+['Pipe-delimited text',put('p2/raw.txt','id|code|amount\n1|A|100\n1|A|100\n2|B|\n3|C|300\n4| c |50')+'save(spark.read.csv(v+"/p2/raw.txt", sep="|", header=True, inferSchema=True), "p2_raw")'],
+['CSV and JSON',put('p3/sales.csv','store_id,amount\n1,100\n2,200\n1,300\n9,50')+put('p3/stores.json','{"store_id":1,"city":"Hyderabad"}\n{"store_id":2,"city":"Pune"}')+`save(${csv('p3/sales.csv')}, "p3_sales")\nsave(${js('p3/stores.json')}, "p3_stores")`],
+['Nested JSON',put('p4/sales.json','{"store":"S1","days":[{"day":1,"amount":100},{"day":2,"amount":300},{"day":3,"amount":200}]}\n{"store":"S2","days":[{"day":1,"amount":500},{"day":2,"amount":100}]}')+`df = ${js('p4/sales.json')}\ndf = df.select("store", F.explode("days").alias("d"))\nsave(df.select("store", "d.day", "d.amount"), "p4_sales")`],
+['Parquet','spark.createDataFrame([(1,10,1),(2,20,2),(3,30,3),(4,40,4)], "id int, amount int, version int") \\\n  .write.mode("overwrite").parquet(v+"/p5/source")\nsave(spark.read.parquet(v+"/p5/source"), "p5_source")'],
+['CSV target, JSON updates',put('p6/target.csv','id,amount\n1,100\n2,200')+put('p6/updates.json','{"id":2,"amount":250}\n{"id":3,"amount":300}')+`save(${csv('p6/target.csv')}, "p6_target")\nsave(${js('p6/updates.json')}, "p6_updates")`],
+['Messy CSV with a fixed schema',put('p7/orders.csv','id,amount\n1,100\n2,-5\n3,\n4,40\n5,60')+'save(spark.read.csv(v+"/p7/orders.csv", header=True, schema="id int, amount int"), "p7_orders")'],
+['CSV and XML',put('p8/dim.csv','id,city,is_current\n1,Hyderabad,true\n2,Pune,true')+put('p8/upd.xml','<rows><row><id>1</id><city>Chennai</city></row></rows>')+`save(${csv('p8/dim.csv')}, "p8_dim")\nsave(spark.read.format("xml").option("rowTag", "row").load(v+"/p8/upd.xml"), "p8_upd")`],
+['Streaming JSON'],
+['Big data (1 million rows) and retail CSV',put('p10/raw.csv','category,received,sold\nJewellery,60,45\nJewellery,40,26\nApparel,200,108\nApparel,200,108')+`save(${csv('p10/raw.csv')}, "p10_raw")\n\n# big data practice: write and read 1 million rows\nspark.range(1000000).withColumn("store", F.col("id") % 45) \\\n  .write.mode("overwrite").partitionBy("store").parquet(v+"/p10/big")\nprint(spark.read.parquet(v+"/p10/big").count())`]];
+X.forEach((x,i)=>{if(x[1])P[i][3]=hdr+x[1]});
+P[9][3]='spark.sql("CREATE VOLUME IF NOT EXISTS workspace.default.p9")\nb = "/Volumes/workspace/default/p9/landing/"\ndbutils.fs.put(b+"a.json", \'{"id":1}\\n{"id":2}\\n{"id":3}\', True)\ndbutils.fs.put(b+"b.json", \'{"id":4}\\n{"id":5}\', True)';
+P[5][3]=hdr+'save(spark.read.parquet(v+"/p5/source.parquet"), "p5_source")';
+P[9][3]='spark.sql("CREATE VOLUME IF NOT EXISTS workspace.default.p9")\ndbutils.fs.mkdirs("/Volumes/workspace/default/p9/landing")\n# now upload a.json and b.json into the landing folder';
+const up=i=>i==9?'<p>Run the cell below, then upload a.json and b.json from the zip folder p9 to Catalog, workspace, default, p9, landing.</p>':`<p>First run <code>CREATE VOLUME IF NOT EXISTS workspace.default.files;</code> in a SQL cell. In Catalog, open workspace, default, files, create a folder p${i} and upload the files from the zip folder p${i}. Then run the cell below.</p>`;
+const git=i=>{const n=String(i).padStart(2,'0'),d=n+'-'+P[i][0].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
+return `<h3>Post this project to GitHub</h3><ol><li>In Databricks use File, Export, Source file.</li><li>In a repository named data-engineer-projects, choose Add file, Upload files, then commit.</li><li>Create ${d}/README.md with the text below, and upload the notebook into the same folder.</li><li>Use practice data only. Remove passwords, email addresses and company data.</li></ol>`+code('README.md',`# Project ${i}: ${P[i][0]}\n\n**Goal:** ${P[i][2]}\n**Source format:** ${X[i][0]}\n**Tools:** Databricks Free Edition, PySpark, SQL\n\n## Steps\n1. Extract the source file\n${P[i][4].map((t,j)=>(j+2)+'. '+t).join('\n')}\n\n## Result\n${P[i][6]} ${P[i][7]}`)};
+const K='de10-v1';let st={done:1,cur:1};
+try{Object.assign(st,JSON.parse(localStorage.getItem(K))||{})}catch(e){}
+const $=i=>document.getElementById(i),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const code=(h,c)=>`<h3>${h}</h3><pre>${esc(c)}</pre><button class="b copy">Copy</button>`;
+function draw(){const i=st.cur,p=P[i],done=i<st.done;
+$('nav').innerHTML=P.map((x,n)=>`<button data-n="${n}" title="${x[0]}" style="height:${28+n*5}px" class="${n==i?'cur':n<st.done?'done':''}" ${n>st.done?'disabled':''}>${n}</button>`).join('');
+$('prog').textContent=`${st.done} of 11 complete`;
+$('box').innerHTML=`<h2>Project ${i}: ${p[0]}</h2><div class="mut">Level: ${p[1]}. ${p[2]}</div>`+
+(p[3]?up(i)+code('1. Extract: '+X[i][0]+' (PySpark cell)',p[3]):'')+`<h3>${p[3]?'2. ':''}Your task</h3><ul>${p[4].map(t=>`<li>${t}</li>`).join('')}</ul>`+
+(p[5]?`<details><summary>Show solution (${p[5][0]=='%'?'SQL':'PySpark'} cell)</summary>${code('Solution',p[5])}</details>`:'')+
+(done?git(i):'')+`<h3>${p[6]}</h3><input id="ans" aria-label="Your answer"><button class="b" id="go">Check answer</button><p id="msg" role="status">${done?'Passed. Interview line: “'+p[8]+'”':''}</p>
+<button class="b" id="prev" ${i?'':'disabled'}>Previous</button> <button class="b" id="next" ${done&&i<10?'':'disabled'}>Next project</button>`}
+document.addEventListener('click',e=>{const t=e.target,i=st.cur;
+if(t.dataset.n)st.cur=+t.dataset.n;
+else if(t.classList.contains('copy')){const p=t.previousElementSibling,sel=()=>{getSelection().selectAllChildren(p);t.textContent='Selected, now copy'};try{navigator.clipboard.writeText(p.textContent).then(()=>t.textContent='Copied',sel)}catch(x){sel()}return}
+else if(t.id=='prev')st.cur--;else if(t.id=='next')st.cur++;
+else if(t.id=='go'){const n=($('ans').value.replace(/,/g,'').match(/\d+(\.\d+)?/)||[])[0];
+if(n===undefined||+n!=+P[i][7]){const m=$('msg');m.textContent='Not matching. Check the query result and type just the number.';m.style.color='var(--bad)';return}
+st.done=Math.max(st.done,i+1)}else return;
+try{localStorage.setItem(K,JSON.stringify(st))}catch(x){}draw()});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='ans')$('go').click()});
+draw();
+</script></body></html>
