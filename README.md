@@ -5752,5 +5752,323 @@ These are the foundations you need before learning Azure Data Factory and Databr
 
 #################################################################################
 
+# **Module 5.1 – Introduction to Cloud Computing**
+
+
+
+Day 2 – Interview Preparation
+
+Beginner Level
+
+
+
+Excellent! We have completed Module 4.6 – Advanced Pandas and Data Cleaning.
+
+Now we are moving into **Cloud Computing and Microsoft Azure Fundamentals**.
+
+This module is important because your next learning steps will involve Azure Data Factory, Azure Data Lake and Databricks.
+
+## **1. What is Cloud Computing?**
+
+**Simple definition:**
+
+Cloud computing means using computers, servers, storage and software through the internet instead of maintaining everything on your own computer.
+
+Imagine you have a retail company with 100 stores.
+
+You collect:
+
+- Daily sales data.
+- Customer information.
+- Inventory information.
+- Employee information.
+- Product information.
+
+You need a place to store and process all this data.
+
+You have two options.
+
+**Option 1: Traditional computing (On-premises)**
+
+[Confidential Client, DCII Data Center Upgrade | www.usa.skanska.com](https://images.openai.com/static-rsc-4/b89faQayAfdyAwYqZBogWRwk0NE5yr9ch0VqcNxo112HsW3zlOCzSPjfjh3YdI5YzXexsrH4PgmcO91dYwwyxxuaDTGDQC_acnh2MCj0_pWWNZ3vQkuj47CCYtq_XIk9HUq8ZCF9j33ilu6bhMIvbVZiYEVWXEZWFtjtIMIUNOg?purpose=inline)
+
+[usa.skanska.com](https://www.usa.skanska.com/what-we-deliver/projects/57623/Confidential-Client%2C-DCII-Data-Center-Upgrade?utm_source=chatgpt.com)
+
+- Purchase physical servers.
+- Maintain server rooms.
+- Hire IT engineers.
+- Manage hardware and security.\
+  **You own and maintain the infrastructure.**
+
+  **Option 2: Cloud computing**
+
+  [Salesforce stock gains ahead of key August earnings as AI bets grow](https://images.openai.com/static-rsc-4/ZcmQOOKZCFon9tcxWqZTb4IPOBsVOS3hBf8BcKCe1tGIcMjlG8XsFixjDe3TazJ-nKihOwrNpPAExZdt5J2yCllpaq4F7-WnKzqcHEG9VrFi3YuR8Q6mkY6CNhP3W1YL-EQnH7a2M7iRx5B3oWr0IGxLFi41dkgWpfWycNCwPUk?purpose=inline)
+
+  [ad-hoc-news.de](https://www.ad-hoc-news.de/boerse/news/corporate-news/salesforce-stock-gains-ahead-of-key-august-earnings-as-ai-bets-grow/69956636?utm_source=chatgpt.com)
+- Rent computing resources through the internet.
+- Store data online.
+- Increase storage when required.
+- Access resources from different locations.\
+  **The cloud provider manages the underlying infrastructure.**
+
+## **2. What is Microsoft Azure?**
+
+[Data Platform: Building An Azure DataHub | PTR](https://images.openai.com/static-rsc-4/RiVIanZeN7nxMxrl70b-p2IxKQT_AG85l-6O7Ey8p8JqUqqHFJzhkzmfhN6bAo8u0w98R-is8rmELsF3w9Sj7oZxApctNAk0TBtd8K5_ZgdfXX8K8H-8UFOrHABv3pVz1oYXRO-mPcuPZrF5WJkwV_lTuPrv6j5I6Xg7CHOIWE4?purpose=inline)
+
+**Microsoft Azure**
+
+A cloud computing platform provided by Microsoft.
+
+[Official Azure website](https://azure.microsoft.com/?utm_source=chatgpt.com)
+
+Azure provides different cloud services, such as:
+
+1. Storage – Store files and data.
+2. Virtual Machines – Run computers virtually.
+3. Databases – Store structured information.
+4. Networking – Connect systems.
+5. Data Analytics – Analyse large amounts of data.
+6. Artificial Intelligence – Build intelligent applications.
+
+**Interview answer:**
+
+"Microsoft Azure is a cloud computing platform provided by Microsoft. It offers services such as storage, computing, databases, networking and data analytics over the internet."
+
+## **3. Important Cloud Service Models**
+
+There are three important models.
+
+**IaaS – Infrastructure as a Service**
+
+You rent computing infrastructure such as virtual machines, storage and networking.
+
+Example: Azure Virtual Machines.
+
+**PaaS – Platform as a Service**
+
+You get a managed platform to develop and run applications without managing the underlying servers.
+
+Example: Azure App Service.
+
+**SaaS – Software as a Service**
+
+You use ready-made software through the internet.
+
+Examples: Microsoft 365, Gmail.
+
+### **Easy way to remember**
+
+| Model | Meaning                 |
+| ----- | ----------------------- |
+| IaaS  | Rent infrastructure     |
+| PaaS  | Rent a platform         |
+| SaaS  | Use ready-made software |
+
+**Interview question:** What is the difference between IaaS, PaaS and SaaS?
+
+Answer:
+
+"IaaS provides infrastructure, PaaS provides a development platform, and SaaS provides ready-to-use software over the internet."
+
+## **4. What are Azure Regions?**
+
+A region is a geographical location where Microsoft operates cloud data centres.
+
+For example:
+
+- Central India
+- South India
+- West India
+- East US
+- UK South
+
+Why are regions important?
+
+- Faster access to data.
+- Better performance.
+- Data residency requirements.
+- Disaster recovery planning.
+
+## **5. What is an Azure Subscription?**
+
+An Azure subscription is an account-level container used to manage Azure resources and billing.
+
+Think of it as your company's Azure account for organizing and paying for cloud services.
+
+## **6. What is a Resource Group?**
+
+A Resource Group is a logical container that holds related Azure resources.
+
+For example, your retail analytics project may contain:
+
+- Azure Data Factory.
+- Azure Data Lake Storage.
+- Azure Databricks.
+
+You can organize these resources inside one Resource Group.
+
+[Azure Subscriptions and Resources | by rahul sahay | Medium](https://images.openai.com/static-rsc-4/OnWaX06HfG3b5w9_4Zzv3g7T8cPk2dluZeBfv43qisAy4YGxGYRLfeAgDYXCfnv6amC1I6KSjF_JBnxJkxrJZCBxLgAci3fKdVq9U5s5gCUQkJxhiQpRrD_ztY-d6TftvtwAKeMUnlSXyhEB2vaK2vbpQ2iGiZf3HvYDwUCQVRY?purpose=inline)
+
+[rahulsahay19.medium.com](https://rahulsahay19.medium.com/azure-subscriptions-and-resources-fff5e634deef?utm_source=chatgpt.com)
+
+Remember this hierarchy:
+
+**Azure Account → Subscription → Resource Group → Resources**
+
+## **7. What is Azure Storage?**
+
+Azure Storage is used to store data in the cloud.
+
+For example:
+
+Your retail company generates daily sales Excel files from 100 stores.
+
+You can upload these files to Azure Storage.
+
+Important storage services:
+
+| Service       | Purpose                           |
+| ------------- | --------------------------------- |
+| Blob Storage  | Store files and unstructured data |
+| Azure Files   | Managed file shares               |
+| Queue Storage | Store messages for processing     |
+| Table Storage | Store NoSQL key-value data        |
+
+## **8. What is Azure Data Lake?**
+
+[Home - Madhu Cloud Academy](https://images.openai.com/static-rsc-4/mTZLI2fo9429bnO_SfcoIQQ1ZlO5dFBv3umYIM-mgaj5y1QIVoiUIInWuit8pkq5Hp2tYkWhguM4KqJKxBelcxvW7T7joGVwF0J4T82D-Fr2APo0M2DAqrD2G69U584vLbB2OznJzxTSOWXGdHVaJe-Lt3KSXNEBqN6hQVCxWws?purpose=inline)
+
+**Azure Data Lake Storage Gen2**
+
+Used to store large volumes of data for analytics and data engineering.
+
+Imagine your company has:
+
+- 100 store sales files.
+- 5 years of transaction history.
+- Product master data.
+- Inventory data.
+- Customer data.
+
+You can store all this information in Azure Data Lake.
+
+Later, Azure Data Factory can move data, and Databricks can process it.
+
+## **9. Understand the Data Engineering Architecture**
+
+This is a simplified example of how the technologies connect.
+
+**Retail Data Sources**
+
+Excel · SQL · ERP · Store Sales
+
+**Azure Data Factory**
+
+Extract and move data
+
+**Azure Data Lake**
+
+Store raw data
+
+**Azure Databricks**
+
+Clean and transform data using Python / Spark
+
+**Final Reports**
+
+Power BI · Business Analytics
+
+This is a simplified data engineering workflow. We will study each technology separately.
+
+## **10. Important Interview Questions**
+
+**Q1. What is cloud computing?**
+
+Cloud computing means using computing resources such as servers, storage and databases through the internet.
+
+**Q2. What is Microsoft Azure?**
+
+Microsoft Azure is Microsoft's cloud computing platform that provides storage, computing, databases and analytics services.
+
+**Q3. What is IaaS?**
+
+Infrastructure as a Service provides virtual infrastructure such as servers, storage and networking.
+
+**Q4. What is a Resource Group?**
+
+A Resource Group is a logical container used to organize related Azure resources.
+
+**Q5. What is Azure Data Lake?**
+
+Azure Data Lake is a cloud storage service designed to store large volumes of data for analytics and data processing.
+
+**Q6. What is the difference between Azure Storage and Azure Data Lake?**
+
+Azure Storage provides general-purpose cloud storage. Azure Data Lake Storage Gen2 adds data lake capabilities, including hierarchical namespace support, useful for analytics workloads.
+
+## **11. Your Practice Test – Module 5.1**
+
+Let's check your understanding. Answer all five questions.
+
+**Module 5.1 Quiz**
+
+0/5 answered
+
+**1. What is cloud computing?**
+
+Using only physical computers
+
+Using computing resources through the internet
+
+Only storing files on a pen drive
+
+A programming language
+
+**2. Which company provides Microsoft Azure?**
+
+Google
+
+Amazon
+
+Microsoft
+
+IBM
+
+**3. What does IaaS mean?**
+
+Infrastructure as a Service
+
+Internet as a Software
+
+Information as a Service
+
+Infrastructure as a System
+
+**4. What is a Resource Group?**
+
+A programming language
+
+A logical container for Azure resources
+
+A database query
+
+A physical computer
+
+**5. Which Azure service is designed for large-scale analytics data storage?**
+
+Azure Files
+
+Azure Data Lake Storage Gen2
+
+Azure Virtual Machines
+
+Azure App Service
+
+Submit answers
+
+## **Next lesson**
+
+###########################################################
+
 
 
